@@ -1,0 +1,30 @@
+import { ref } from 'vue'
+import type { User } from '@supabase/supabase-js'
+import { supabase } from '@/lib/supabase'
+
+const user = ref<User | null>(null)
+let iniciado: Promise<void> | null = null
+
+// Carrega a sessão uma única vez e mantém o usuário sincronizado
+export function iniciarAuth(): Promise<void> {
+  if (!iniciado) {
+    iniciado = supabase.auth.getSession().then(({ data }) => {
+      user.value = data.session?.user ?? null
+      supabase.auth.onAuthStateChange((_evento, sessao) => {
+        user.value = sessao?.user ?? null
+      })
+    })
+  }
+  return iniciado
+}
+
+export function useAuth() {
+  async function login(email: string, senha: string) {
+    const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
+    if (error) throw new Error('E-mail ou senha incorretos.')
+  }
+  async function logout() {
+    await supabase.auth.signOut()
+  }
+  return { user, login, logout }
+}

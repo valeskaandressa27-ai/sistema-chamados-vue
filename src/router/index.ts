@@ -1,0 +1,25 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import { iniciarAuth, useAuth } from '@/composables/useAuth'
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/dashboard' },
+    { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { publica: true } },
+    { path: '/dashboard', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
+    { path: '/chamados', name: 'chamados', component: () => import('@/views/ChamadosListView.vue') },
+    { path: '/chamados/novo', name: 'chamado-novo', component: () => import('@/views/ChamadoFormView.vue') },
+    { path: '/chamados/:id', name: 'chamado-detalhe', component: () => import('@/views/ChamadoDetalheView.vue') },
+    { path: '/chamados/:id/editar', name: 'chamado-editar', component: () => import('@/views/ChamadoFormView.vue') },
+    { path: '/:pathMatch(.*)*', redirect: '/dashboard' },
+  ],
+})
+
+router.beforeEach(async (to) => {
+  await iniciarAuth()
+  const { user } = useAuth()
+  if (!to.meta.publica && !user.value) return { name: 'login' }
+  if (to.name === 'login' && user.value) return { name: 'dashboard' }
+})
+
+export default router

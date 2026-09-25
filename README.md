@@ -1,0 +1,68 @@
+# Sistema de Chamados
+
+Aplicação web para registrar, acompanhar e gerenciar chamados de suporte, com autenticação e banco de dados reais.
+
+**URL da aplicação:** _(adicione aqui após o deploy)_
+
+## Objetivo
+Projeto de portfólio para demonstrar desenvolvimento com Vue 3, TypeScript e Supabase.
+
+## Tecnologias
+Vue 3 (`<script setup>`), TypeScript, Vite, Vue Router, Supabase (Auth + PostgreSQL com RLS), HTML5 e CSS3.
+
+## Funcionalidades
+- Login e logout com Supabase Auth; rotas privadas protegidas
+- Dashboard com totais reais (total, abertos, em andamento, resolvidos) e chamados recentes
+- CRUD de chamados: criar, listar, visualizar, editar, alterar status e excluir (com confirmação)
+- Busca por título e filtros por status, prioridade e categoria (combináveis)
+- Validações de formulário, estados de carregamento, erro, sucesso e lista vazia
+- Layout responsivo (desktop, tablet e celular)
+- RLS: cada usuário acessa apenas os próprios chamados
+
+## Estrutura
+```
+src/
+  assets/       estilos globais
+  components/   AppLayout, ChamadoForm, ConfirmDialog, StatusBadge, EstadoVazio, ToastHost
+  composables/  useAuth, useToast
+  lib/          cliente Supabase
+  router/       rotas e guarda de autenticação
+  services/     chamadosService (acesso ao banco)
+  types/        tipos e constantes de chamado
+  utils/        formatação
+  views/        Login, Dashboard, Lista, Formulário, Detalhe
+supabase/schema.sql   tabela, trigger, índice e policies
+```
+
+## Configuração do Supabase
+1. Crie um projeto em [supabase.com](https://supabase.com).
+2. Em **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
+3. Em **Authentication > Users**, crie um usuário (e-mail e senha) para entrar no sistema.
+4. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public*.
+
+## Variáveis de ambiente
+Copie `.env.example` para `.env` e preencha:
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
+Nunca publique o arquivo `.env`.
+
+## Instalação e execução local
+```bash
+npm install
+npm run dev
+```
+
+## Build
+```bash
+npm run build     # verifica tipos e gera a pasta dist
+npm run preview
+```
+
+## Deploy na Vercel
+1. Envie o projeto ao GitHub.
+2. Na Vercel, importe o repositório (preset Vite, detectado automaticamente).
+3. Em **Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+4. Faça o deploy. O `vercel.json` já redireciona todas as rotas para `index.html`.
+5. No Supabase, em **Authentication > URL Configuration**, adicione a URL da Vercel.
