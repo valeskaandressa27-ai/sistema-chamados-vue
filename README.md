@@ -2,7 +2,7 @@
 
 Aplicação web para registrar, acompanhar e gerenciar chamados de suporte, com autenticação e banco de dados reais.
 
-**URL da aplicação:** _(adicione aqui após o deploy)_
+**URL da aplicação:** https://sistema-chamados-vue.vercel.app
 
 ## Objetivo
 Projeto de portfólio para demonstrar desenvolvimento com Vue 3, TypeScript e Supabase.
