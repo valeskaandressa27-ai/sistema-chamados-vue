@@ -23,8 +23,23 @@ export function useAuth() {
     const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
     if (error) throw new Error('E-mail ou senha incorretos.')
   }
+
+  async function cadastrar(nome: string, email: string, senha: string) {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password: senha,
+      options: {
+        data: { full_name: nome.trim() },
+        emailRedirectTo: `${window.location.origin}/login`,
+      },
+    })
+    if (error) throw new Error(error.message)
+    return { precisaConfirmarEmail: !data.session }
+  }
+
   async function logout() {
     await supabase.auth.signOut()
   }
-  return { user, login, logout }
+
+  return { user, login, cadastrar, logout }
 }
