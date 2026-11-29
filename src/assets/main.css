@@ -115,3 +115,7 @@ input, select, textarea { font: inherit; padding: .55rem .7rem; border: 1px soli
   .tabela td { border: 0; padding: .3rem .9rem; display: flex; justify-content: space-between; gap: 1rem; }
   .tabela td::before { content: attr(data-label); color: var(--muted); font-size: .85rem; }
 }
+
+.cadastro-link { text-align: center; margin: 1rem 0 0; font-size: .9rem; color: var(--muted); }
+.senha-ajuda { margin: -.65rem 0 .75rem; }
+.alert.sucesso { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
