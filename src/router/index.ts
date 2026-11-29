@@ -6,6 +6,7 @@ const router = createRouter({
   routes: [
     { path: '/', redirect: '/dashboard' },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { publica: true } },
+    { path: '/cadastre-se', name: 'cadastro', component: () => import('@/views/CadastroView.vue'), meta: { publica: true } },
     { path: '/dashboard', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
     { path: '/chamados', name: 'chamados', component: () => import('@/views/ChamadosListView.vue') },
     { path: '/chamados/novo', name: 'chamado-novo', component: () => import('@/views/ChamadoFormView.vue') },
@@ -19,7 +20,7 @@ router.beforeEach(async (to) => {
   await iniciarAuth()
   const { user } = useAuth()
   if (!to.meta.publica && !user.value) return { name: 'login' }
-  if (to.name === 'login' && user.value) return { name: 'dashboard' }
+  if ((to.name === 'login' || to.name === 'cadastro') && user.value) return { name: 'dashboard' }
 })
 
 export default router
