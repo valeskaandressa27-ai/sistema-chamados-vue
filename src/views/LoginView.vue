@@ -35,7 +35,8 @@ async function entrar() {
       <label class="field"><span>E-mail</span><input v-model="email" type="email" autocomplete="email" /></label>
       <label class="field"><span>Senha</span><input v-model="senha" type="password" autocomplete="current-password" /></label>
       <p v-if="erro" class="alert erro">{{ erro }}</p>
-      <button class="btn primary block" :disabled="carregando">{{ carregando ? 'Entrando...' : 'Entrar' }}</button>
+      <button class="btn primary block" :disabled="carregando || !supabaseConfigurado">{{ carregando ? 'Entrando...' : 'Entrar' }}</button>
+      <p class="cadastro-link">Ainda não tem uma conta? <RouterLink to="/cadastre-se">Cadastre-se</RouterLink></p>
     </form>
   </div>
 </template>
