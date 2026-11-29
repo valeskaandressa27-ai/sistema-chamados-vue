@@ -11,7 +11,9 @@ Projeto de portfólio para demonstrar desenvolvimento com Vue 3, TypeScript e Su
 Vue 3 (`<script setup>`), TypeScript, Vite, Vue Router, Supabase (Auth + PostgreSQL com RLS), HTML5 e CSS3.
 
 ## Funcionalidades
+- Cadastro público de conta com nome, e-mail e senha pelo Supabase Auth
 - Login e logout com Supabase Auth; rotas privadas protegidas
+- Confirmação de e-mail quando habilitada no projeto Supabase
 - Dashboard com totais reais (total, abertos, em andamento, resolvidos) e chamados recentes
 - CRUD de chamados: criar, listar, visualizar, editar, alterar status e excluir (com confirmação)
 - Busca por título e filtros por status, prioridade e categoria (combináveis)
@@ -30,15 +32,16 @@ src/
   services/     chamadosService (acesso ao banco)
   types/        tipos e constantes de chamado
   utils/        formatação
-  views/        Login, Dashboard, Lista, Formulário, Detalhe
+  views/        Login, Cadastro, Dashboard, Lista, Formulário, Detalhe
 supabase/schema.sql   tabela, trigger, índice e policies
 ```
 
 ## Configuração do Supabase
 1. Crie um projeto em [supabase.com](https://supabase.com).
 2. Em **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
-3. Em **Authentication > Users**, crie um usuário (e-mail e senha) para entrar no sistema.
-4. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public*.
+3. Em **Authentication > URL Configuration**, configure a Site URL e inclua `https://sistema-chamados-vue.vercel.app/login` nas Redirect URLs.
+4. Em **Authentication > Providers > Email**, defina se a confirmação de e-mail será obrigatória.
+5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public*.
 
 ## Variáveis de ambiente
 Copie `.env.example` para `.env` e preencha:
@@ -65,4 +68,4 @@ npm run preview
 2. Na Vercel, importe o repositório (preset Vite, detectado automaticamente).
 3. Em **Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
 4. Faça o deploy. O `vercel.json` já redireciona todas as rotas para `index.html`.
-5. No Supabase, em **Authentication > URL Configuration**, adicione a URL da Vercel.
+5. No Supabase, mantenha a URL da aplicação e a rota `/login` na lista de redirecionamentos autorizados.
