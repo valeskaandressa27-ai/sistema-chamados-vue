@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '@/lib/supabase'
-import { useAuth } from '@/composables/useAuth'
+import { useAuth, recuperacaoEmAndamento } from '@/composables/useAuth'
 
 const router = useRouter()
 const { atualizarSenha } = useAuth()
@@ -16,7 +16,7 @@ const linkValido = ref(false)
 
 onMounted(async () => {
   const { data, error } = await supabase.auth.getSession()
-  linkValido.value = Boolean(data.session) && !error
+  linkValido.value = recuperacaoEmAndamento.value && Boolean(data.session) && !error
   if (!linkValido.value) {
     erro.value = 'Este link é inválido ou expirou. Solicite uma nova recuperação de senha.'
   }
