@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { iniciarAuth, useAuth } from '@/composables/useAuth'
+import { iniciarAuth, recuperacaoEmAndamento, useAuth } from '@/composables/useAuth'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -21,6 +21,12 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   await iniciarAuth()
   const { user } = useAuth()
+
+  // Uma sessão de recuperação tem prioridade sobre o redirecionamento do dashboard.
+  if (recuperacaoEmAndamento.value && to.name !== 'redefinir-senha') {
+    return { name: 'redefinir-senha', replace: true }
+  }
+
   if (!to.meta.publica && !user.value) return { name: 'login' }
   if ((to.name === 'login' || to.name === 'cadastro') && user.value) return { name: 'dashboard' }
 })
