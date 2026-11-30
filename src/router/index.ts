@@ -7,6 +7,8 @@ const router = createRouter({
     { path: '/', redirect: '/dashboard' },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { publica: true } },
     { path: '/cadastre-se', name: 'cadastro', component: () => import('@/views/CadastroView.vue'), meta: { publica: true } },
+    { path: '/recuperar-senha', name: 'recuperar-senha', component: () => import('@/views/RecuperarSenhaView.vue'), meta: { publica: true } },
+    { path: '/redefinir-senha', name: 'redefinir-senha', component: () => import('@/views/RedefinirSenhaView.vue'), meta: { publica: true } },
     { path: '/dashboard', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
     { path: '/chamados', name: 'chamados', component: () => import('@/views/ChamadosListView.vue') },
     { path: '/chamados/novo', name: 'chamado-novo', component: () => import('@/views/ChamadoFormView.vue') },

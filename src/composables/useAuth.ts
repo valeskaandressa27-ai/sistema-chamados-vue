@@ -37,9 +37,21 @@ export function useAuth() {
     return { precisaConfirmarEmail: !data.session }
   }
 
+  async function solicitarRecuperacao(email: string) {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/redefinir-senha`,
+    })
+    if (error) throw new Error(error.message)
+  }
+
+  async function atualizarSenha(senha: string) {
+    const { error } = await supabase.auth.updateUser({ password: senha })
+    if (error) throw new Error(error.message)
+  }
+
   async function logout() {
     await supabase.auth.signOut()
   }
 
-  return { user, login, cadastrar, logout }
+  return { user, login, cadastrar, solicitarRecuperacao, atualizarSenha, logout }
 }
