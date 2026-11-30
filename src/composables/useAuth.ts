@@ -6,19 +6,20 @@ const user = ref<User | null>(null)
 export const recuperacaoEmAndamento = ref(false)
 let iniciado: Promise<void> | null = null
 
+// Registra o listener imediatamente para não perder PASSWORD_RECOVERY
+// durante a troca do código/token de recuperação por uma sessão.
+supabase.auth.onAuthStateChange((evento, sessao) => {
+  user.value = sessao?.user ?? null
+  if (evento === 'PASSWORD_RECOVERY') {
+    recuperacaoEmAndamento.value = true
+  }
+})
+
 export function iniciarAuth(): Promise<void> {
   if (!iniciado) {
-    iniciado = supabase.auth.getSession().then(({ data }) => {
+    iniciado = supabase.auth.getSession().then(({ data, error }) => {
+      if (error) throw error
       user.value = data.session?.user ?? null
-      supabase.auth.onAuthStateChange((evento, sessao) => {
-        user.value = sessao?.user ?? null
-        if (evento === 'PASSWORD_RECOVERY') {
-          recuperacaoEmAndamento.value = true
-          if (window.location.pathname !== '/redefinir-senha') {
-            window.location.replace('/redefinir-senha')
-          }
-        }
-      })
     })
   }
   return iniciado
