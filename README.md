@@ -10,6 +10,22 @@ Projeto de portfólio para demonstrar desenvolvimento com Vue 3, TypeScript e Su
 ## Tecnologias
 Vue 3 (`<script setup>`), TypeScript, Vite, Vue Router, Supabase (Auth + PostgreSQL com RLS), HTML5 e CSS3.
 
+## Arquitetura
+
+A aplicação utiliza o Vue 3 como camada de interface e o Supabase como serviço de autenticação e persistência. O cliente Supabase é centralizado em `src/lib/`; as operações de chamados ficam em `src/services/`, enquanto `src/composables/` concentra os recursos reutilizáveis de autenticação e feedback.
+
+```mermaid
+flowchart LR
+  U[Usuário] --> V[Vue 3 + TypeScript]
+  V --> R[Vue Router / rotas protegidas]
+  V --> AUTH[Supabase Auth]
+  V --> S[chamadosService]
+  S --> DB[(PostgreSQL)]
+  DB --> RLS[Políticas RLS]
+```
+
+As políticas de Row Level Security no PostgreSQL restringem os registros de chamados ao usuário autenticado. A proteção não depende apenas de esconder telas no frontend.
+
 ## Funcionalidades
 - Cadastro público de conta com nome, e-mail e senha pelo Supabase Auth
 - Login e logout com Supabase Auth; rotas privadas protegidas
