@@ -10,6 +10,10 @@ Projeto de portfólio para demonstrar desenvolvimento com Vue 3, TypeScript e Su
 ## Tecnologias
 Vue 3 (`<script setup>`), TypeScript, Vite, Vue Router, Supabase (Auth + PostgreSQL com RLS), HTML5 e CSS3.
 
+## Captura de tela
+
+![Captura de tela do Sistema de Chamados](screenshots/Screenshot_20261130_175141_Chrome.jpg)
+
 ## Arquitetura
 
 A aplicação utiliza o Vue 3 como camada de interface e o Supabase como serviço de autenticação e persistência. O cliente Supabase é centralizado em `src/lib/`; as operações de chamados ficam em `src/services/`, enquanto `src/composables/` concentra os recursos reutilizáveis de autenticação e feedback.
