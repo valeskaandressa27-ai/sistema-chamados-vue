@@ -12,7 +12,9 @@ Vue 3 (`<script setup>`), TypeScript, Vite, Vue Router, Supabase (Auth + Postgre
 
 ## Captura de tela
 
-![Captura de tela do Sistema de Chamados](screenshots/Screenshot_20261130_175141_Chrome.jpg)
+![Dashboard do Sistema de Chamados com dados de exemplo](screenshots/dashboard.png)
+
+*Tela com dados de exemplo.*
 
 ## Arquitetura
 
@@ -51,15 +53,15 @@ src/
   router/       rotas e guarda de autenticação
   services/     chamadosService (acesso ao banco)
   types/        tipos e constantes de chamado
-  utils/        formatação
-  views/        Login, Cadastro, Dashboard, Lista, Formulário, Detalhe
+  utils/        formatação e mensagens de erro de autenticação
+  views/        Login, Cadastro, Recuperar e Redefinir senha, Dashboard, Lista, Formulário, Detalhe
 supabase/schema.sql   tabela, trigger, índice e policies
 ```
 
 ## Configuração do Supabase
 1. Crie um projeto em [supabase.com](https://supabase.com).
 2. Em **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
-3. Em **Authentication > URL Configuration**, configure a Site URL e inclua `https://sistema-chamados-vue.vercel.app/login` nas Redirect URLs.
+3. Em **Authentication > URL Configuration**, configure a Site URL e inclua `https://sistema-chamados-vue.vercel.app/login` e `https://sistema-chamados-vue.vercel.app/redefinir-senha` nas Redirect URLs.
 4. Em **Authentication > Providers > Email**, defina se a confirmação de e-mail será obrigatória.
 5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public*.
 
@@ -88,4 +90,4 @@ npm run preview
 2. Na Vercel, importe o repositório (preset Vite, detectado automaticamente).
 3. Em **Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
 4. Faça o deploy. O `vercel.json` já redireciona todas as rotas para `index.html`.
-5. No Supabase, mantenha a URL da aplicação e a rota `/login` na lista de redirecionamentos autorizados.
+5. No Supabase, mantenha a URL da aplicação e as rotas `/login` e `/redefinir-senha` na lista de redirecionamentos autorizados.

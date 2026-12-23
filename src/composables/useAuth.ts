@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import type { User } from '@supabase/supabase-js'
+import { mensagemErroAuth } from '@/utils/erroAuth'
 import { supabase } from '@/lib/supabase'
 
 const user = ref<User | null>(null)
@@ -15,12 +16,13 @@ supabase.auth.onAuthStateChange((evento, sessao) => {
   }
 })
 
+// Se a sessão não puder ser lida, o usuário é tratado como deslogado:
+// a tela de login abre normalmente em vez de a navegação travar.
 export function iniciarAuth(): Promise<void> {
   if (!iniciado) {
-    iniciado = supabase.auth.getSession().then(({ data, error }) => {
-      if (error) throw error
-      user.value = data.session?.user ?? null
-    })
+    iniciado = supabase.auth.getSession()
+      .then(({ data }) => { user.value = data.session?.user ?? null })
+      .catch(() => { user.value = null })
   }
   return iniciado
 }
@@ -28,7 +30,7 @@ export function iniciarAuth(): Promise<void> {
 export function useAuth() {
   async function login(email: string, senha: string) {
     const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
-    if (error) throw new Error('E-mail ou senha incorretos.')
+    if (error) throw new Error(mensagemErroAuth(error))
   }
 
   async function cadastrar(nome: string, email: string, senha: string) {
@@ -40,7 +42,7 @@ export function useAuth() {
         emailRedirectTo: `${window.location.origin}/login`,
       },
     })
-    if (error) throw new Error(error.message)
+    if (error) throw new Error(mensagemErroAuth(error))
     return { precisaConfirmarEmail: !data.session }
   }
 
@@ -48,12 +50,12 @@ export function useAuth() {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/redefinir-senha`,
     })
-    if (error) throw new Error(error.message)
+    if (error) throw new Error(mensagemErroAuth(error))
   }
 
   async function atualizarSenha(senha: string) {
     const { error } = await supabase.auth.updateUser({ password: senha })
-    if (error) throw new Error(error.message)
+    if (error) throw new Error(mensagemErroAuth(error))
   }
 
   async function logout() {

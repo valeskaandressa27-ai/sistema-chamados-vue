@@ -39,10 +39,7 @@ async function criarConta() {
       await router.push({ name: 'dashboard' })
     }
   } catch (e) {
-    const mensagem = (e as Error).message
-    erro.value = mensagem.toLowerCase().includes('already registered')
-      ? 'Este e-mail já possui uma conta. Faça login.'
-      : mensagem
+    erro.value = (e as Error).message
   } finally {
     carregando.value = false
   }
